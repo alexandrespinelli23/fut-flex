@@ -147,6 +147,7 @@ function renderCategories() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderCategories();
+  loadDynamicFeedbacks();
 
   const burger = document.querySelector(".burger");
   const navLinks = document.querySelector(".nav-links");
@@ -464,3 +465,37 @@ auth.onAuthStateChanged((user) => {
     });
   }
 });
+
+function loadDynamicFeedbacks() {
+  // Aponta exclusivamente para o ID de feedbacks, sem risco de misturar com categorias
+  const track = document.getElementById("feedback-track");
+  if (!track) return;
+
+  db.collection("feedbacks").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+    if (snapshot.empty) return;
+
+    const dynamicCardsHTML = snapshot.docs.map((doc) => {
+      const fb = doc.data();
+      const starsCount = Number(fb.rating) || 5;
+      const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+      const name = fb.email ? fb.email.split("@")[0] : "Cliente FutFlex";
+
+      return `
+        <div class="feedback-card">
+          <div class="feedback-head">
+            <img class="avatar" src="img/foto.perfil.jpg" alt="">
+            <div>
+              <div class="feedback-name">${name}</div>
+              <div class="stars">${starsStr}</div>
+            </div>
+          </div>
+          <p class="feedback-text">${fb.message}</p>
+        </div>
+      `;
+    }).join("");
+
+    track.innerHTML = dynamicCardsHTML;
+  }, (err) => {
+    console.error("Erro ao carregar feedbacks:", err);
+  });
+}

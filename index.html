@@ -73,15 +73,9 @@
   <div class="container">
     <h2 class="section-title">Mais Vendidos</h2>
     <div class="carousel">
-      <button class="carousel-arrow prev" aria-label="Anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
       <div class="navy-panel">
         <div class="carousel-track" id="best-track"></div>
       </div>
-      <button class="carousel-arrow next" aria-label="Próximo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
     </div>
   </div>
 </section>
@@ -94,94 +88,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       
-      <div class="carousel-track">
-        <!-- Cards estáticos -->
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Cristiano Reinaldo</div>
-              <div class="stars">★★★★★</div>
-            </div>
-          </div>
-          <p class="feedback-text">Gostei bastante da experiência no site, principalmente da organização dos produtos. Achei fácil encontrar as camisas e o visual é bem agradável. O processo de compra também é simples e rápido, o que ajuda bastante.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Wilson Silva</div>
-              <div class="stars">★★★★☆</div>
-            </div>
-          </div>
-          <p class="feedback-text">O site é bonito e fácil de usar, mas ainda parece um pouco incompleto em algumas partes. Na página de produto, por exemplo, faltam detalhes como descrição e avaliações mais completas.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Marina Alves</div>
-              <div class="stars">★★★★★</div>
-            </div>
-          </div>
-          <p class="feedback-text">Comprei duas camisas retrô e a entrega foi rápida. Recomendo para quem procura variedade de times europeus e nacionais em um só lugar.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Bruno Tavares</div>
-              <div class="stars">★★★★☆</div>
-            </div>
-          </div>
-          <p class="feedback-text">As camisas retrô têm uma qualidade impressionante pelo preço. O único ponto é que o prazo de entrega para o Nordeste poderia ser mais rápido.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Fernanda Costa</div>
-              <div class="stars">★★★★★</div>
-            </div>
-          </div>
-          <p class="feedback-text">Comprei de presente pro meu marido e ele amou. O tecido é ótimo e o tamanho bateu certinho com a tabela de medidas do site.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Rodrigo Nunes</div>
-              <div class="stars">★★★★☆</div>
-            </div>
-          </div>
-          <p class="feedback-text">Ótimo custo-benefício e catálogo bem variado. Só senti falta de mais opções de frete expresso na hora de finalizar a compra.</p>
-        </div>
-
-        <div class="feedback-card">
-          <div class="feedback-head">
-            <img class="avatar" src="img/foto.perfil.jpg" alt="">
-            <div>
-              <div class="feedback-name">Juliana Prado</div>
-              <div class="stars">★★★★★</div>
-            </div>
-          </div>
-          <p class="feedback-text">Já é a terceira vez que compro aqui. Atendimento rápido pelo chat e as camisas retrô têm um acabamento surpreendentemente bom.</p>
-        </div>
+      <!-- Adicione o id="feedback-track" aqui embaixo -->
+      <div class="carousel-track" id="feedback-track">
+        <!-- Os cards estáticos e dinâmicos aparecem aqui dentro -->
       </div>
 
       <button class="carousel-arrow next" aria-label="Próximo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
-    </div>
-
-    <!-- Botão para abrir o modal de feedback -->
-    <div style="text-align: center; margin-top: 28px;">
-      <button id="btn-open-feedback" class="btn btn-primary">Deixar um Feedback</button>
     </div>
   </div>
 </section>
@@ -258,7 +172,6 @@
 
   (function () {
     const slider = document.getElementById("hero-slider");
-    
     const dotsWrap = document.getElementById("hero-dots");
     let current = 0;
     let timer;
