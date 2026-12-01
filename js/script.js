@@ -467,7 +467,6 @@ auth.onAuthStateChanged((user) => {
 });
 
 function loadDynamicFeedbacks() {
-  // Aponta exclusivamente para o ID de feedbacks, sem risco de misturar com categorias
   const track = document.getElementById("feedback-track");
   if (!track) return;
 
@@ -478,14 +477,20 @@ function loadDynamicFeedbacks() {
       const fb = doc.data();
       const starsCount = Number(fb.rating) || 5;
       const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
-      const name = fb.email ? fb.email.split("@")[0] : "Cliente FutFlex";
+      
+      let displayName = fb.name;
+      if (!displayName && fb.email) {
+        const base = fb.email.split("@")[0].replace(/[0-9]/g, "");
+        displayName = base ? base.charAt(0).toUpperCase() + base.slice(1) : "Cliente FutFlex";
+      }
+      displayName = displayName || "Cliente FutFlex";
 
       return `
         <div class="feedback-card">
           <div class="feedback-head">
             <img class="avatar" src="img/foto.perfil.jpg" alt="">
             <div>
-              <div class="feedback-name">${name}</div>
+              <div class="feedback-name">${displayName}</div>
               <div class="stars">${starsStr}</div>
             </div>
           </div>
@@ -499,3 +504,4 @@ function loadDynamicFeedbacks() {
     console.error("Erro ao carregar feedbacks:", err);
   });
 }
+

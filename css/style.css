@@ -1775,3 +1775,60 @@ html, body.admin-body {
     width: 100%;
   }
 }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.checkout-card,
+.checkout-box,
+.form-row,
+.form-grid,
+.field {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.checkout-card input,
+.checkout-card select,
+.checkout-box input,
+.checkout-box select,
+.field input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.checkout-card h2,
+.checkout-card h3,
+.checkout-box h2,
+.checkout-box h3 {
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .checkout-grid,
+  .checkout-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .form-row,
+  .form-grid,
+  .field-row,
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+
+  .checkout-card,
+  .checkout-box {
+    padding: 20px 16px;
+  }
+}
