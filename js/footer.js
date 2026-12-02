@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("site-footer");
   if (!el) return;
   el.innerHTML = `
+  <br>
     <div class="container">
       <div class="footer-simple" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; padding-bottom: 20px;">
         <div class="footer-brand">
